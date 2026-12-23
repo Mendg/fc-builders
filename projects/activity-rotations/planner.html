@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>Activity rotation planner | FC Builders</title>
+<style>
+  * { box-sizing: border-box; }
+  body { background: #f8f7f2; color: #28243c; margin: 0; font: 1rem/1.5 system-ui, sans-serif; }
+  main { width: min(1080px, 92%); margin: 4vh auto; }
+  header { border-bottom: 2px solid; padding-bottom: 26px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: .82rem; font-weight: 800; letter-spacing: .07em; }
+  .mark { width: 22px; height: 22px; border-radius: 50%; border: 6px solid #623bb5; box-shadow: 9px 0 #6bd6bc; margin-right: 9px; }
+  h1 { margin: 24px 0 6px; font: bold clamp(2rem, 5vw, 3.6rem)/1.07 Georgia, serif; letter-spacing: -.04em; }
+  p { margin: 0; }
+  .layout { display: grid; grid-template-columns: 275px 1fr; gap: 5%; margin-top: 30px; }
+  label { display: block; font-weight: 650; font-size: .9rem; }
+  textarea, input, button { font: inherit; color: inherit; padding: 10px 12px; border-radius: 8px; }
+  textarea, input { width: 100%; border: 1px solid #aaa7b2; margin: 6px 0 16px; background: white; }
+  textarea { display: block; resize: vertical; }
+  :focus-visible { outline: 3px solid #006b5c; outline-offset: 3px; }
+  small, .hint { color: #615c70; font-weight: 400; font-size: .86rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  button { background: #5932aa; border: none; color: white; cursor: pointer; font-weight: 650; width: 100%; margin: 4px 0 12px; }
+  button:hover { background: #45248b; }
+  button:disabled { opacity: .45; cursor: default; }
+  #summary { font-weight: 650; color: #065f53; margin-bottom: 16px; }
+  #summary.error { color: #9a2727; }
+  #groups { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(300px,100%),1fr)); gap: 16px; }
+  section { border: 1px solid #dcd9e3; border-radius: 12px; background: white; overflow: hidden; break-inside: avoid; }
+  h2 { margin: 0; font-size: 1.1rem; padding: 12px 18px; background: #e9e2fb; }
+  section:nth-child(3n+2) h2 { background: #caf3e7; }
+  section:nth-child(3n) h2 { background: #ffe5c0; }
+  ul { margin: 0; padding: 6px 18px; list-style: none; }
+  li { padding: 11px 0; display: grid; grid-template-columns: auto 1fr; gap: 18px; overflow-wrap: anywhere; }
+  li + li { border-top: 1px solid #eeeaf1; }
+  span.time { font-size: .88rem; font-variant-numeric: tabular-nums; color: #615c70; padding-top: 2px; }
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; gap: 22px; }
+    main { margin: 24px auto; }
+  }
+  @media print {
+    body { background: white; font-size: 10pt; color: black; }
+    main { width: 100%; margin: 0; }
+    header, aside { display: none; }
+    .layout { display: block; margin: 0; }
+    #groups { display: block; column-count: 2; }
+    section { margin-bottom: 14px; border: 1px solid #555; }
+    h2 { border-bottom: 1px solid #555; }
+    li { padding: 6px 0; gap: 10px; }
+    span.time { color: black; font-size: 9pt; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true"></span>FC BUILDERS</div>
+    <h1>Activity rotation planner</h1>
+    <p>One group per station. Every group gets a turn at every activity.</p>
+  </header>
+  <div class="layout">
+    <aside aria-label="Schedule settings">
+      <label for="stations">Stations <small>· one per line, 2 to 10</small></label>
+      <textarea id="stations" rows="5" maxlength="600" spellcheck="true">Art
+Music
+Games</textarea>
+      <label for="start">Start time</label>
+      <input id="start" type="time" value="10:00" required>
+      <div class="pair">
+        <div><label for="activity">Activity <small>(min)</small></label><input id="activity" type="number" min="1" max="720" value="15" required></div>
+        <div><label for="move">Travel <small>(min)</small></label><input id="move" type="number" min="0" max="120" value="5" required></div>
+      </div>
+      <button type="button" id="print">Print schedule</button>
+      <p class="hint">This stays on your device. Use group letters instead of names.</p>
+    </aside>
+    <div>
+      <p role="status" id="summary"></p>
+      <div id="groups"></div>
+    </div>
+  </div>
+</main>
+<script>
+  // Shift every group forward by one station after each round.
+  function makeSchedule(stations, startMinutes, activityMinutes, travelMinutes) {
+    return stations.map((_, group) => stations.map((_, round) => {
+      const start = startMinutes + round * (activityMinutes + travelMinutes);
+      return { station: stations[(group + round) % stations.length], start, end: start + activityMinutes };
+    }));
+  }
+
+  const field = id => document.getElementById(id);
+  const clock = minutes => [Math.floor(minutes / 60), minutes % 60]
+    .map(part => String(part).padStart(2, '0')).join(':');
+
+  function element(tag, text, className = '') {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    node.className = className;
+    return node;
+  }
+
+  function refresh() {
+    const stations = field('stations').value.split('\n').map(s => s.trim()).filter(Boolean);
+    const groups = field('groups');
+    const summary = field('summary');
+    groups.replaceChildren();
+    field('print').disabled = true;
+    summary.className = 'error';
+    if (stations.length < 2 || stations.length > 10) {
+      summary.textContent = 'Enter 2 to 10 stations, with each one on its own line.';
+      return;
+    }
+    if (new Set(stations.map(s => s.toLowerCase())).size !== stations.length) {
+      summary.textContent = 'Give each station a different name, like Art 1 and Art 2.';
+      return;
+    }
+    for (const input of document.querySelectorAll('input')) {
+      if (!input.validity.valid) {
+        summary.textContent = input.labels[0].textContent + ' · ' + input.validationMessage;
+        return;
+      }
+    }
+    const schedule = makeSchedule(stations, field('start').valueAsNumber / 60000,
+      field('activity').valueAsNumber, field('move').valueAsNumber);
+    const finish = schedule[0][stations.length - 1].end;
+    if (finish > 1440) {
+      summary.textContent = 'This schedule runs past midnight. Start earlier or shorten the rounds.';
+      return;
+    }
+    summary.className = '';
+    summary.textContent = stations.length + ' groups · ' + stations.length + ' rounds · Ends at ' + clock(finish) + ' (24-hour time)';
+    schedule.forEach((rounds, group) => {
+      const card = document.createElement('section');
+      const list = document.createElement('ul');
+      card.append(element('h2', 'Group ' + String.fromCharCode(65 + group)), list);
+      for (const { station, start, end } of rounds) {
+        const row = document.createElement('li');
+        row.append(element('span', clock(start) + ' – ' + clock(end), 'time'), element('span', station));
+        list.append(row);
+      }
+      groups.append(card);
+    });
+    field('print').disabled = false;
+  }
+  document.addEventListener('input', refresh);
+  field('print').addEventListener('click', () => window.print());
+  refresh();
+</script>
+</body>
+</html>

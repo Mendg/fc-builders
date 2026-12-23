@@ -1,0 +1,41 @@
+name: Share what you're building
+description: Show other Friendship Circle chapters a tool, a feature or a work in progress.
+title: "[Project] "
+labels: ["project"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One paragraph is plenty. You can come back to this post as the project grows.
+        Use made-up examples. Leave out names of participants, contact details, private links and passwords.
+  - type: input
+    id: chapter
+    attributes:
+      label: Chapter
+      placeholder: Friendship Circle of …
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: How far along are you?
+      options:
+        - Just an idea
+        - Building it
+        - Looking for testers
+        - Ready to use
+    validations:
+      required: true
+  - type: textarea
+    id: project
+    attributes:
+      label: What does it do for your chapter?
+      placeholder: We built a signup form that opens a waitlist when Sunday Circle fills up.
+    validations:
+      required: true
+  - type: textarea
+    id: share
+    attributes:
+      label: What can another chapter try or help with?
+      description: Add a link to code you can share, a demo with fake data or a question for other chapters.
+      placeholder: We'd love to test this with a chapter that runs two Sunday sessions.

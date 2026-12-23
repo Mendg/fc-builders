@@ -1,0 +1,38 @@
+name: Ask for a tool or feature
+description: Find out who has solved a problem or suggest a change to an existing project.
+title: "[Request] "
+labels: ["request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the situation with made-up details. Leave out personal information, private links and passwords.
+  - type: input
+    id: chapter
+    attributes:
+      label: Chapter
+      placeholder: Friendship Circle of …
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do?
+      placeholder: When a volunteer cancels, we'd like to offer the spot to the next person on the waitlist. Has anyone built this?
+    validations:
+      required: true
+  - type: input
+    id: tools
+    attributes:
+      label: What are you already using?
+      description: Name the tools or link to an FC Builders project if you want a change.
+      placeholder: Jotform and Google Sheets
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Could you help another chapter try this?
+      options:
+        - I can test it
+        - I can help build it
+        - I can explain how we do it now
+        - Just looking for something to use
