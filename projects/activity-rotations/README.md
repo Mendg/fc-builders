@@ -18,4 +18,4 @@ With Art, Music and Games starting at 10:00, 15 minutes per activity and 5 minut
 
 To change the defaults, edit the station names and time fields in the HTML. The `makeSchedule` function is the reusable part. The page sends nothing and forgets edits when you close it. Use group letters and leave people’s names out.
 
-[Suggest a feature](https://github.com/Mendg/fc-builders/issues/new?template=02-request.yml&title=%5BRequest%5D%20Activity%20rotation%20planner%3A%20)
+[Suggest a feature](https://github.com/Mendg/fc-builders/issues/new?template=02-request.md&title=%5BRequest%5D%20Activity%20rotation%20planner%3A%20)

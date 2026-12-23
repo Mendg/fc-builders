@@ -2,9 +2,9 @@
 
 ## Have a link, an idea or a work in progress?
 
-[Post a project](https://github.com/Mendg/fc-builders/issues/new?template=01-share.yml). Pick a stage and explain what it helps your chapter do. You can add a link, paste a short piece of code between lines of three backticks, or just say what you’re trying. Update the same post when something changes.
+[Post a project](https://github.com/Mendg/fc-builders/issues/new?template=01-share.md). Say how far along you are and explain what it helps your chapter do. You can add a link, paste a short piece of code between lines of three backticks, or just say what you’re trying. Update the same post when something changes.
 
-If you’re looking for a feature, [ask other chapters](https://github.com/Mendg/fc-builders/issues/new?template=02-request.yml). When you find a solution, reply with what worked so the next chapter can use it.
+If you’re looking for a feature, [ask other chapters](https://github.com/Mendg/fc-builders/issues/new?template=02-request.md). When you find a solution, reply with what worked so the next chapter can use it.
 
 ## Want to put code in this repository?
 
