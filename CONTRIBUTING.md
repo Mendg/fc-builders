@@ -8,7 +8,7 @@ If you’re looking for a feature, [ask other chapters](https://github.com/Mendg
 
 ## Want to put code in this repository?
 
-1. Start a branch for your change. If you can’t create one, share a link in a project post and ask the maintainer to help.
+1. Fork this repository to your GitHub account and start a branch in your fork. If you already have write access, you can start a branch here.
 2. Put a new tool in its own folder under `projects/`, such as `projects/activity-rotations/`. For an improvement, work in the existing folder.
 3. Include a short `README.md` using the outline below. Link your folder from [Try a tool](README.md#try-a-tool) once others can use it.
 4. Test from a clean copy with fictional examples. Check every file and commit for private records or credentials. Keep live connections and exports out of the repository.

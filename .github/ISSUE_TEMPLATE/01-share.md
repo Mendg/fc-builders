@@ -6,7 +6,7 @@ labels: project
 assignees: ''
 ---
 
-<!-- Use made-up examples. Leave out personal information, passwords and private links. -->
+<!-- This post will be public. Use made-up examples. Leave out personal information, passwords and private links. -->
 
 **Chapter**
 

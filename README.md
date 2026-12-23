@@ -2,6 +2,8 @@
 
 What’s your Friendship Circle chapter building? A volunteer signup form, a feature you added to your website, even a script that saves you ten minutes on Sunday can save another chapter the same ten minutes.
 
+Anyone can browse. Sign in to GitHub to post or comment. **Everything you share here is public.**
+
 **[Share what you’re building](https://github.com/Mendg/fc-builders/issues/new?template=01-share.md)** · **[Ask for a tool or feature](https://github.com/Mendg/fc-builders/issues/new?template=02-request.md)**
 
 ## See what other chapters are working on
